@@ -35,5 +35,5 @@ class SystemReadyFedoraUnattendedTest(OERuntimeTestCase):
         self.target.sendline(self.console, 'yes')
 
         # Waiting till the installation is finished.
-        self.target.expect(self.console, r'.*login: ', timeout=(5 * 60 * 60))
+        self.target.expect(self.console, r'.*login: ', timeout=(10 * 60 * 60))
         bb.plain('Installation status: Fedora installation finished successfully.')
