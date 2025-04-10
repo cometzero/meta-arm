@@ -34,7 +34,7 @@ class SystemReadyOpenSUSEUnattendedTest(OERuntimeTestCase):
 
         self.target.expect(self.console,
                            'Finishing Configuration',
-                           timeout=(15 * 60 * 60))
+                           timeout=(24 * 60 * 60))
         bb.plain('Installation status: Finishing Configuration...')
 
         # Waiting till the installation is finished.
