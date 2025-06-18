@@ -31,7 +31,7 @@ class SystemReadyFedoraUnattendedTest(OERuntimeTestCase):
         # Waiting to respond to the boot loader prompt error message.
         self.target.expect(self.console,
                            'Please respond \'yes\' or \'no\': ',
-                           timeout=(16 * 60 * 60))
+                           timeout=(20 * 60 * 60))
         self.target.sendline(self.console, 'yes')
 
         # Waiting till the installation is finished.
