@@ -55,6 +55,13 @@ fvp_link_binaries() {
     done
     # But not the .so files too
     rm -f ${D}${bindir}/*.so
+
+    # Symlink all plugins
+    PLUGIN_DIR="${D}${FVPDIR}/plugins/${FVP_ARCH_DIR}*"
+    for plugin in $PLUGIN_DIR/*.so; do
+        ln -rs $plugin ${D}${bindir}/$(basename $plugin)
+    done
+
 }
 
 FILES:${PN} = "${bindir} ${FVPDIR}"
