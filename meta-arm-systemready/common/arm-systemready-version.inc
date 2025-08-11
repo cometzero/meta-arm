@@ -1,0 +1,7 @@
+SUMMARY = "Arm SystemReady Versions"
+DESCRIPTION = "Arm SystemReady Version Definitions"
+LICENSE = "MIT"
+
+PV_ACS = "3.0.1"
+PV_ACS_DATE = "25.04"
+ARM_SYSTEMREADY_DEVICETREE_ACS_TAG ?= "v${PV_ACS_DATE}_DT_${PV_ACS}"

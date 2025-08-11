@@ -1,4 +1,6 @@
 from oeqa.runtime.case import OERuntimeTestCase
+from oeqa.core.decorator.depends import OETestDepends
+from oeqa.utils.linux_sniff_utils import LinuxSniffUtils
 
 
 class SystemReadyDebianUnattendedTest(OERuntimeTestCase):
@@ -62,5 +64,12 @@ class SystemReadyDebianUnattendedTest(OERuntimeTestCase):
         bb.plain('Installation status: Finishing the installation...')
 
         # Waiting till the installation is finished.
-        self.target.expect(self.console, r'.*login:', timeout=(40 * 60))
+        self.target.transition('linux', timeout=(40 * 60))
         bb.plain('Installation status: Debian installation finished successfully.')
+
+    @OETestDepends(['arm_systemready_debian_unattended.SystemReadyDebianUnattendedTest.test_debian_unattended'])
+    def test_linux_sniff(self):
+        systemready_acs_version = self.td.get("PV_ACS")
+        systemready_acs_tag = self.td.get("ARM_SYSTEMREADY_DEVICETREE_ACS_TAG")
+        test_runner = LinuxSniffUtils(target=self.target, prompt=r"user@([a-z0-9._-]+):~\$", pkg_mgr='apt', systemready_acs_version=systemready_acs_version, systemready_acs_tag=systemready_acs_tag)
+        test_runner.run_linux_sniff()

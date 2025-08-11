@@ -1,4 +1,5 @@
 require arm-systemready-linux-distros.inc
+require common/arm-systemready-version.inc
 
 # The Debian project does not provide a license manifest for the distributed ISO images.
 # The following list only contains the SPDX license identifiers found on the deb
