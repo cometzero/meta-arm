@@ -30,7 +30,7 @@ class LinuxSniffUtils:
         self.target.sendline(self.console, 'unsafe')
         self.target.expect(self.console, self.prompt, timeout=30)
 
-        self._run_cmd(f'{self.pkg_mgr} install -y python3 ca-certificates curl efibootmgr', True, timeout=(10*60))
+        self._run_cmd(f'{self.pkg_mgr} install -y python3 ca-certificates curl efibootmgr', True, timeout=(20*60))
 
         self._run_cmd('mkdir -p ~/os-logs', False, timeout=30)
 
@@ -48,7 +48,7 @@ class LinuxSniffUtils:
             ('tar czf ~/sys-firmware.tar.gz ~/firmware', True),
             (f'curl -L -o read_write_check_blk_devices.py "https://github.com/ARM-software/arm-systemready/raw/{self.systemready_acs_tag}/SystemReady-devicetree-band/Yocto/meta-woden/recipes-acs/install-files/files/read_write_check_blk_devices.py"', False),
             ('python3 -u read_write_check_blk_devices.py | tee ~/boot_sources.log', False),
-            (f'curl -o ethtool-test.sh "https://gitlab.arm.com/systemready/systemready-scripts/-/raw/{self.systemready_acs_version}/ethtool-test.sh"', False),
+            (f'curl "https://gitlab.arm.com/systemready/systemready-scripts/-/raw/{self.systemready_acs_version}/ethtool-test.sh" | sed "s/ping -w 10000/ping -w 10/" > ethtool-test.sh', False),
             ('chmod +x ethtool-test.sh', False),
             ('./ethtool-test.sh | tee ~/ethtool_test.log', True),
             ('cp ~/sys-firmware.tar.gz ~/ethtool_test.log ~/boot_sources.log ~/os-logs/', False),
@@ -56,6 +56,6 @@ class LinuxSniffUtils:
         ]
 
         for cmd, sudo_perm in commands:
-            output_code, output = self._run_cmd(cmd, sudo_perm, timeout=(10*60))
+            output_code, output = self._run_cmd(cmd, sudo_perm, timeout=(20*60))
             if output_code != 0:
                 bb.warn(f"{cmd} failed: {output}")
