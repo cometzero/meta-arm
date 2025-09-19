@@ -46,7 +46,7 @@ class LinuxSniffUtils:
             ('efibootmgr', False),
             ('cp -r /sys/firmware ~/firmware', True),
             ('tar czf ~/sys-firmware.tar.gz ~/firmware', True),
-            (f'curl -o read_write_check_blk_devices.py "https://github.com/ARM-software/arm-systemready/raw/{self.systemready_acs_tag}/SystemReady-devicetree-band/Yocto/meta-woden/recipes-acs/install-files/files/read_write_check_blk_devices.py"', False),
+            (f'curl -L -o read_write_check_blk_devices.py "https://github.com/ARM-software/arm-systemready/raw/{self.systemready_acs_tag}/SystemReady-devicetree-band/Yocto/meta-woden/recipes-acs/install-files/files/read_write_check_blk_devices.py"', False),
             ('python3 -u read_write_check_blk_devices.py | tee ~/boot_sources.log', False),
             (f'curl -o ethtool-test.sh "https://gitlab.arm.com/systemready/systemready-scripts/-/raw/{self.systemready_acs_version}/ethtool-test.sh"', False),
             ('chmod +x ethtool-test.sh', False),
