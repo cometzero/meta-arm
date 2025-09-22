@@ -100,6 +100,7 @@ file://${COMMON_LICENSE_DIR}/PD;md5=b3597d12946881e13cb3b548d1173851 \
 "
 
 PV = "12.8.0"
+DISTRO_TEST_NAME = "debian"
 SRC_URI = "\
     https://cdimage.debian.org/mirror/cdimage/archive/12.8.0/arm64/iso-dvd/debian-12.8.0-arm64-DVD-1.iso;unpack=0;downloadfilename=${ISO_IMAGE_NAME}.iso;name=debian_iso_image \
     file://unattended-boot-conf/Debian/preseed.cfg \
