@@ -2,8 +2,9 @@
 
 LICENSE = "Apache-2.0 & BSD-3-Clause & BSD-2-Clause & Zlib"
 
-SRC_URI = "git://git.trustedfirmware.org/TS/trusted-services.git;protocol=https;branch=main;name=trusted-services;destsuffix=git/trusted-services \
+SRC_URI = "git://git.trustedfirmware.org/TS/trusted-services.git;protocol=https;branch=${SRCBRANCH};name=trusted-services;destsuffix=git/trusted-services \
 "
+SRCBRANCH = "main"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
