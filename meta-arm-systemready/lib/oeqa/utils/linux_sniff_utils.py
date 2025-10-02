@@ -30,7 +30,7 @@ class LinuxSniffUtils:
         self.target.sendline(self.console, 'unsafe')
         self.target.expect(self.console, self.prompt, timeout=30)
 
-        self._run_cmd(f'{self.pkg_mgr} install -y python3 ca-certificates curl efibootmgr net-tools ethtool', True, timeout=(20*60))
+        self._run_cmd(f'{self.pkg_mgr} install -y python3 ca-certificates curl efibootmgr net-tools ethtool wget', True, timeout=(20*60))
 
         self._run_cmd('mkdir -p ~/os-logs', False, timeout=30)
 
