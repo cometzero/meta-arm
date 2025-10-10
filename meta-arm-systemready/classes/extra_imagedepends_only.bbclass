@@ -1,3 +1,9 @@
+#
+# SPDX-FileCopyrightText: <text>Copyright 2025 Arm Limited and/or its
+# affiliates <open-source-office@arm.com></text>
+#
+# SPDX-License-Identifier: MIT
+
 # This class is to be inherited by recipes interested in only deploying what is
 # listed in the EXTRA_IMAGEDEPENDS.
 # It is inheriting the image.bbclass to make sure that the
@@ -5,15 +11,16 @@
 
 IMAGE_FSTYPES = ""
 
-inherit image
-
 IMAGE_FEATURES = ""
 EXTRA_IMAGE_FEATURES = ""
 
 INHIBIT_DEFAULT_DEPS = "1"
 DEPENDS = ""
-RDEPENDS = ""
-RRECOMMENDS = ""
+
+inherit image
+
+RDEPENDS:${PN} = ""
+RRECOMMENDS:${PN} = ""
 
 deltask do_prepare_recipe_sysroot
 deltask do_flush_pseudodb

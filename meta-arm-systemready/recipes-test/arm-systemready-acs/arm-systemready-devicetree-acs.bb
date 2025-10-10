@@ -1,5 +1,12 @@
-SUMMARY = "Arm SystemReady IR ACS"
-DESCRIPTION = "Arm SystemReady IR Architecture Compliance Suite prebuilt image"
+#
+# SPDX-FileCopyrightText: <text>Copyright 2025 Arm Limited and/or its
+# affiliates <open-source-office@arm.com></text>
+#
+# SPDX-License-Identifier: MIT
+require common/arm-systemready-version.inc
+
+SUMMARY = "Arm SystemReady Devicetree ACS"
+DESCRIPTION = "Arm SystemReady Devicetree Architecture Compliance Suite prebuilt image"
 
 LICENSE = "AFL-2.1 & Apache-2.0 & BSD-2-Clause & BSD-2-Clause-Patent \
            & BSD-3-Clause & BSD-4-Clause & bzip2-1.0.4 & bzip2-1.0.6 & CC-BY-SA-4.0 \
@@ -8,6 +15,8 @@ LICENSE = "AFL-2.1 & Apache-2.0 & BSD-2-Clause & BSD-2-Clause-Patent \
            & LGPL-2.0-only & LGPL-2.0-or-later & LGPL-2.1-only \
            & LGPL-2.1-or-later & LGPL-3.0-only & MIT & MPL-2.0 & PD & PSF-2.0 \
            & Python-2.0 & Unicode-DFS-2016 & Unicode-TOU & Zlib"
+# License files are in "layers/poky/meta/files/common-licenses".
+# nooelint: oelint.var.licenseremotefile
 LIC_FILES_CHKSUM = "\
 file://${COMMON_LICENSE_DIR}/AFL-2.1;md5=e40039b90e182a056bcd9ad3e47ddd71 \
 file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7cacdbeed46a0096b10 \
@@ -43,20 +52,17 @@ IMAGE_CLASSES:remove = "license_image create-spdx-image-3.0"
 
 COMPATIBLE_MACHINE = "(fvp-.+|.+-fvp)"
 
-TEST_SUITES = "arm_systemready_ir_acs"
+TEST_SUITES = "arm_systemready_devicetree_acs"
 
-PV = "2.0.0"
-PV_DATE = "23.03"
-FULL_PV = "v${PV_DATE}_${PV}"
-ARM_SYSTEMREADY_IR_ACS_BRANCH ?= "legacy_systemready"
-IMAGE_FILENAME = "ir-acs-live-image-generic-arm64-${PV}.wic"
-SRC_URI = " \
-    https://github.com/ARM-software/arm-systemready/raw/${ARM_SYSTEMREADY_IR_ACS_BRANCH}/IR/prebuilt_images/${FULL_PV}/ir-acs-live-image-generic-arm64.wic.xz;name=acs-img;downloadfilename=${IMAGE_FILENAME}.xz \
-    git://git.gitlab.arm.com/systemready/systemready-ir-template.git;protocol=https;nobranch=1;destsuffix=systemready-ir-template;name=sr-ir-template \
+PV = "${PV_ACS}"
+IMAGE_FILENAME = "systemready-dt_acs_live_image.wic"
+
+SRC_URI = "\
+    https://github.com/ARM-software/arm-systemready/releases/download/${ARM_SYSTEMREADY_DEVICETREE_ACS_TAG}/${IMAGE_FILENAME}.xz;name=acs-img \
 "
-SRC_URI[acs-img.sha256sum] = "ea52f84dab44bde97de3e2d2224d883acaae35724dd8e2bdfb125de49040f9b3"
-# Revision pointing to v2023.04 tag
-SRCREV_sr-ir-template = "c714db178ddf72e5ae5017f15421095297d5bf0e"
+
+# Revision pointing to v25.10_DT_3.1.0 tag
+SRC_URI[acs-img.sha256sum] = "493eb4ebe1fbd30666ece47310b33a918443cd61385d3d68d5d1d334cd5f139e"
 
 S = "${WORKDIR}/sources-unpack"
 
