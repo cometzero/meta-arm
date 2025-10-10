@@ -49,6 +49,10 @@ EOF
     if [ -d ${DISTRO_LOGS_DIR} ]; then
         wic cp -e ${IMAGE_BASENAME} -v ${DEPLOYDIR} ${DISTRO_LOGS_DIR}/ ${DEPLOY_DIR_IMAGE}/${IMAGE_NAME}.wic:1/acs_results_template/
     fi
+
+    if [ -f ${UNPACKDIR}/waiver.json ]; then
+        wic cp -e ${IMAGE_BASENAME} -v ${DEPLOYDIR} ${UNPACKDIR}/waiver.json ${DEPLOY_DIR_IMAGE}/${IMAGE_NAME}.wic:1/acs_tests/config/acs_waiver.json
+    fi
 }
 
 modify_acs_image[doc] = "Copy distro installation test results to the pre-built ACS image."
