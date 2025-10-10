@@ -102,6 +102,7 @@ def compare_with_baseline(acs_results_path,
         "psci",
         "read_write_check_blk_devices",
         "sct",
+        "ethtool_test_linux-debian-12.8.0",
         "pfdi"
     ]
 

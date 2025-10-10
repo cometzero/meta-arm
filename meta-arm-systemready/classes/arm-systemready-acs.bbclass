@@ -38,6 +38,23 @@ IMGDEPLOYDIR = "${DEPLOYDIR}"
 # Write the test data in IMAGE_POSTPROCESS_COMMAND
 IMAGE_POSTPROCESS_COMMAND += "write_image_test_data; "
 
+# Create env file for wic cp
+# Place distro installation results onto the ACS wic image if they exist
+WIC_ENV_FILE = "${DEPLOYDIR}/${IMAGE_BASENAME}.env"
+
+modify_acs_image() {
+    cat > ${WIC_ENV_FILE} <<EOF
+WIC_SECTOR_SIZE="512"
+EOF
+    if [ -d ${DISTRO_LOGS_DIR} ]; then
+        wic cp -e ${IMAGE_BASENAME} -v ${DEPLOYDIR} ${DISTRO_LOGS_DIR}/ ${DEPLOY_DIR_IMAGE}/${IMAGE_NAME}.wic:1/acs_results_template/
+    fi
+}
+
+modify_acs_image[doc] = "Copy distro installation test results to the pre-built ACS image."
+
+do_testimage[prefuncs] += "modify_acs_image"
+
 python do_deploy() {
     deploydir = d.getVar('DEPLOYDIR')
     suffix = d.getVar('IMAGE_DEPLOY_SUFFIX')
