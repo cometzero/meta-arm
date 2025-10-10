@@ -74,6 +74,7 @@ def generate_html_diff(baseline_filepath,
 
 def compare_with_baseline(acs_results_path,
                           baseline_path,
+                          bbsr,
                           logger):
     """
     Compare the ACS results with the expected baseline files.
@@ -81,6 +82,7 @@ def compare_with_baseline(acs_results_path,
     Parameters:
         acs_results_path (string): Baseline directory path.
         baseline_path (string): Results directory path.
+        bbsr (bool): Whether or not to expect BBSR results.
         logger (logger): Logger.
 
     Returns: None
@@ -102,6 +104,9 @@ def compare_with_baseline(acs_results_path,
         "sct",
         "pfdi"
     ]
+
+    if bbsr:
+        json_files.extend(["bbsr_fwts", "bbsr_sct"])
 
     matches = [
         generate_html_diff(

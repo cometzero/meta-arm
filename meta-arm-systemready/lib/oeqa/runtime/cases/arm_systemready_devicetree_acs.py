@@ -47,6 +47,32 @@ class SystemReadyACSTest(OERuntimeTestCase):
         self.target.transition("off")
         self.target.transition("on")
 
+        # Start BBSR test suite (the 3rd entry of Grub)
+        if 'acs-bbsr' in self.td['MACHINE_FEATURES'].split():
+            # Make sure it is in the grub menu
+            self.target.expect(self.console, r'GNU\ GRUB', timeout=90)
+
+            # Type a `c` key to open the grub console
+            self.target.sendline(self.console, 'c')
+            # Check the prompt 'grub>' to guarantee it is in the console
+            self.target.expect(self.console, r'grub>', timeout=30)
+
+            # The grub console cannot receive a long string at once.
+            # A long command has to be broken into small segments.
+            # Send the previous ones with `send`, the last one with `sendline`.
+            self.target.send(self.console, r'chainloader /EFI/BOOT/Shell.efi')
+            self.target.send(self.console, r' -nostartup')
+            self.target.sendline(self.console, r' bbsr_startup.nsh')
+
+            # After issuing the previous command, before continuing with the
+            # `boot` command, we have to wait until the shell gives some
+            # output. The last line of the output contains "\EFI\BOOT".
+            self.target.expect(self.console, r'\\EFI\\BOOT', timeout=30)
+            self.target.sendline(self.console, 'boot')
+            self.logger.info('ACS BBSR running')
+
+            self.parse_log("BBSR ACS run is completed")
+
         # Workaround to ensure the model syncs the log files to disk
         self.target.sendline(self.console, r"sync /mnt")
         self.target.expect(self.console, r"root@genericarm64:~#")
