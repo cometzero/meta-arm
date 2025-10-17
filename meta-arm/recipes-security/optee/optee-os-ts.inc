@@ -48,6 +48,12 @@ DEPENDS:append  = "${@bb.utils.contains('MACHINE_FEATURES', 'ts-se-proxy', \
 SP_PATHS:append = "${@bb.utils.contains('MACHINE_FEATURES', 'ts-se-proxy', \
                                         ' ${TS_BIN}/${SE_PROXY_UUID}${SP_EXT}', '', d)}"
 
+# RAS Bridge SP
+DEPENDS:append  = "${@bb.utils.contains('MACHINE_FEATURES', 'ts-ras-inject-bridge', \
+                                        ' ts-sp-ras-inject-bridge', '' , d)}"
+SP_PATHS:append = "${@bb.utils.contains('MACHINE_FEATURES', 'ts-ras-inject-bridge', \
+                                        ' ${TS_BIN}/${RAS_BRIDGE_UUID}${SP_EXT}', '', d)}"
+
 # SMM Gateway
 DEPENDS:append  = "${@bb.utils.contains('MACHINE_FEATURES', 'ts-smm-gateway', \
                                         ' ts-sp-smm-gateway', '' , d)}"
