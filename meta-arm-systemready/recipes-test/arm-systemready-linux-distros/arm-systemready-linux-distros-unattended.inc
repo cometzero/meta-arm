@@ -49,7 +49,7 @@ extract_distro_test_results() {
     if [ -n "${DISTRO_TEST_NAME}" ]; then
         mkdir -p ${DISTRO_RESULTS_HOST_TARGET_DIR}
         wic cp -e ${IMAGE_BASENAME} -v ${DEPLOY_DIR_IMAGE} \
-        ${DISTRO_WIC_PATH}:2${DISTRO_RESULTS_WIC_SRC_DIR} \
+        ${DISTRO_WIC_PATH}:${PARTITION_NUM}${DISTRO_RESULTS_WIC_SRC_DIR} \
         ${DISTRO_RESULTS_HOST_TARGET_DIR}/
         cp ${WORKDIR}/testimage/default_log \
         ${DISTRO_RESULTS_HOST_TARGET_DIR}/console.log
