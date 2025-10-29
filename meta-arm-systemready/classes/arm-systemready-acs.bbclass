@@ -141,11 +141,12 @@ python acs_logs_handle() {
     log_target = os.path.relpath(logdir, top_logdir)
     os.symlink(log_target, top_link)
 
-    logger = make_logger_bitbake_compatible(logging.getLogger("BitBake"))
+    if oe.utils.vartrue('ENABLE_ACS_ANALYSIS', True, False, d):
+        logger = make_logger_bitbake_compatible(logging.getLogger("BitBake"))
 
-    acs.analyze.compare_with_baseline(logdir,
-                                      d.getVar('UNPACKDIR'),
-                                      "acs-bbsr" in d.getVar('MACHINE_FEATURES'),
-                                      logger)
+        acs.analyze.compare_with_baseline(logdir,
+                                          d.getVar('UNPACKDIR'),
+                                          "acs-bbsr" in d.getVar('MACHINE_FEATURES'),
+                                          logger)
 }
 acs_logs_handle[doc] = "Extract and analyze the Arm SystemReady ACS logs"
