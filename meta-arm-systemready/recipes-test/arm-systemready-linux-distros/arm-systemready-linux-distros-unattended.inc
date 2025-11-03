@@ -40,13 +40,13 @@ repackiso() {
 # We extract the distro installation test results to be passed to the ACS job
 # via an intermediate directory under TOPDIR
 
-DEPENDS += "parted-native"
+require common/arm-systemready-version.inc
 
 DISTRO_RESULTS_HOST_TARGET_DIR = "${DISTRO_LOGS_DIR}/linux-${DISTRO_TEST_NAME}-${PV}"
 DISTRO_RESULTS_WIC_SRC_DIR = "/home/user/os-logs/"
 DISTRO_WIC_PATH = "${DEPLOY_DIR_IMAGE}/arm-systemready-linux-distros-${DISTRO_TEST_NAME}-${MACHINE}.wic"
 extract_distro_test_results() {
-    if [ -n DISTRO_TEST_NAME ]; then
+    if [ -n "${DISTRO_TEST_NAME}" ]; then
         mkdir -p ${DISTRO_RESULTS_HOST_TARGET_DIR}
         wic cp -e ${IMAGE_BASENAME} -v ${DEPLOY_DIR_IMAGE} \
         ${DISTRO_WIC_PATH}:2${DISTRO_RESULTS_WIC_SRC_DIR} \
@@ -57,6 +57,7 @@ extract_distro_test_results() {
 }
 
 do_testimage[postfuncs] += "extract_distro_test_results"
+do_testimage[depends] += "parted-native:do_populate_sysroot"
 
 # Write the test data in IMAGE_POSTPROCESS_COMMAND
 IMAGE_POSTPROCESS_COMMAND += "write_image_test_data; "
