@@ -63,6 +63,5 @@ LOCAL_SRC_PATCHES_INPUT_DIR = "N/A"
 do_apply_local_src_patches() {
     apply_local_src_patches ${S}/lib/ext/qcbor ${WORKDIR}/git/qcbor
     apply_local_src_patches ${S}/lib/ext/mbedcrypto ${WORKDIR}/git/mbedtls
-    apply_local_src_patches ${S}/lib/ext/mcuboot ${WORKDIR}/git/mcuboot
     apply_local_src_patches ${S}/lib/ext/tf-m-tests ${WORKDIR}/git/tf-m-tests
 }
