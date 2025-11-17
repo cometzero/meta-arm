@@ -64,29 +64,32 @@ file://${COMMON_LICENSE_DIR}/W3C;md5=4b1d0384b406508a63e51f7c69687700 \
 file://${COMMON_LICENSE_DIR}/Zlib;md5=87f239f408daca8a157858e192597633 \
 "
 
-ARM_SYSTEMREADY_LINUX_DISTRO_INSTALL_SIZE = "6144"
+ARM_SYSTEMREADY_LINUX_DISTRO_INSTALL_SIZE = "16384"
 
-PV = "15.5"
-# possible value of ISO_TYPE: NET, DVD
-ISO_TYPE = "DVD"
-BUILD_NO = "491.1"
+PV = "16.0"
+ISO_TYPE = "offline-installer"
+BUILD_NO = "171.1"
+DISTRO_TEST_NAME = "opensuse" 
+PARTITION_NUM = "2"
 SRC_URI = "\
-    https://download.opensuse.org/distribution/leap/${PV}/iso/openSUSE-Leap-${PV}-${ISO_TYPE}-aarch64-Build${BUILD_NO}-Media.iso;unpack=0;downloadfilename=${ISO_IMAGE_NAME}.iso;name=opensuse_iso_image \
-    file://unattended-boot-conf/openSUSE/autoinst.xml \
+    https://download.opensuse.org/distribution/leap/${PV}/offline/Leap-${PV}-${ISO_TYPE}-aarch64-Build${BUILD_NO}.install.iso;unpack=0;downloadfilename=${ISO_IMAGE_NAME}.iso;name=opensuse_iso_image \
+    file://unattended-boot-conf/openSUSE/profile.json \
     "
-SRC_URI[opensuse_iso_image.sha256sum] = "456cc4f99b044429d8a89bd302c06e9e382d6ac4dc590139a7096ebb54f5357b"
+SRC_URI[opensuse_iso_image.sha256sum] = "c90b77418c63d3b652e14cab177d51d32b8b5bb2e2f58f22e28cb0a83254a570"
 
 TEST_SUITES = "${@oe.utils.vartrue("DISTRO_UNATTENDED_INST_TESTS", "arm_systemready_opensuse_unattended", "", d)}"
 
-ISO_LABEL = "${@oe.utils.vartrue("DISTRO_UNATTENDED_INST_TESTS", "OEMDRV", "", d)}"
+ISO_LABEL = "${@oe.utils.vartrue("DISTRO_UNATTENDED_INST_TESTS", "Install-Leap-16.0-aarch64", "", d)}"
 BOOT_CATALOG = "${@oe.utils.vartrue("DISTRO_UNATTENDED_INST_TESTS", "boot.catalog", "", d)}"
 BOOT_IMAGE = "${@oe.utils.vartrue("DISTRO_UNATTENDED_INST_TESTS", "EFI/BOOT/bootaa64.efi", "", d)}"
-EFI_IMAGE = "${@oe.utils.vartrue("DISTRO_UNATTENDED_INST_TESTS", "boot/aarch64/efi", "", d)}"
+EFI_IMAGE = "${@oe.utils.vartrue("DISTRO_UNATTENDED_INST_TESTS", "boot/aarch64/loader/efiboot.img", "", d)}"
 
 modifyiso() {
     UNATTENDED_CONF_DIR="${UNPACKDIR}/unattended-boot-conf/openSUSE"
 
     #create installation configuration files, remove grub timeout, setup network
-    cp "${UNATTENDED_CONF_DIR}/autoinst.xml" ${EXTRACTED_ISO_TEMP_DIR}
-    sed -i 's/timeout=60/timeout=0/g' "${EXTRACTED_ISO_TEMP_DIR}/EFI/BOOT/grub.cfg"
+    cp "${UNATTENDED_CONF_DIR}/profile.json" ${EXTRACTED_ISO_TEMP_DIR}
+    sed -i -e 's/^set timeout=10/set timeout=0/g' \
+	   -e 's/^set default=0/set default=1/g' \
+           -e '/menuentry "Install Leap 16.0 (aarch64)"/,/^}/ { /linux .*aarch64\/loader\/linux/ s|$| live.password=unsafe|}' "${EXTRACTED_ISO_TEMP_DIR}/boot/grub2/grub.cfg"
 }

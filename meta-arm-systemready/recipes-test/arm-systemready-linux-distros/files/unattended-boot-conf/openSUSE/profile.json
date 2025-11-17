@@ -1,0 +1,93 @@
+{
+    "product": {
+      "id": "openSUSE_Leap"
+    },
+    "hostname": {
+      "static": "localhost",
+      "transient": "localhost"
+    },
+    "root": {
+      "hashedPassword": false,
+      "password": "unsafe"
+    },
+    "user": {
+      "fullName": "user",
+      "userName": "user",
+      "password": "unsafe",
+      "hashedPassword": false
+    },
+    "localization": {
+      "language": "en_GB",
+      "keyboardLayout": "us",
+      "timezone": "UTC"
+    },
+    "software": {
+      "patterns": [
+        "minimal_base"
+      ],
+      "packages": [
+        "NetworkManager",
+        "shim",
+        "os-prober",
+        "openssh",
+        "openSUSE-release",
+        "mokutil",
+        "kexec-tools",
+        "grub2-arm64-efi",
+        "glibc",
+        "firewalld",
+        "e2fsprogs",
+        "dosfstools",
+        "chrony",
+        "btrfsprogs",
+        "autoyast2",
+        "dbus",
+        "python3",
+        "ca-certificates",
+        "curl",
+        "efibootmgr",
+        "net-tools",
+        "ethtool",
+        "wget",
+	"tar"
+      ]
+    },
+    "storage": {
+      "drives": [
+        {
+          "search": "/dev/vda",
+          "partitions": [
+            {
+	     "search": "*",
+	     "delete": true
+	    },
+            {
+	     "filesystem": {
+	       "path": "/",
+	       "type": "ext4"
+	     }
+	    }
+          ]
+        }
+      ]
+    },
+    "bootloader": {
+      "bootloader": "grub2",
+      "efi": true
+    },
+    "network":  {
+      "connections": [
+        {
+          "id": "eth0",
+	  "interface": "eth0",
+          "method4": "auto",
+          "method6": "auto",
+          "ignoreAutoDns": false,
+          "status": "up",
+          "autoconnect": true,
+          "persistent": true	
+	}
+      ]
+    
+    }
+  }

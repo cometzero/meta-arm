@@ -42,8 +42,8 @@ class LinuxSniffUtils:
             ('dmidecode', True),
             ('uname -a', False),
             ('cat /etc/os-release', False),
-            ('efibootmgr', False),
-            ('cp -r /sys/firmware ~/firmware', True),
+            ('efibootmgr', True),
+            ('cp -r /sys/firmware ~/firmware || true', True),  # Force exit code to 0 to suppress known warning linked to illegal lseek
             ('tar czf ~/sys-firmware.tar.gz ~/firmware', True),
             (f'wget --quiet --timeout=5 --tries=20 --retry-on-host-error --retry-connrefused {script_url}/read_write_check_blk_devices.py', False),
             ('python3 -u read_write_check_blk_devices.py | tee ~/boot_sources.log', False),
