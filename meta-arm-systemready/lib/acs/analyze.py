@@ -9,25 +9,49 @@ from difflib import HtmlDiff
 import pathlib
 import os
 import re
+import json
 
+def normalize_recursive(obj):
+    """
+    Recursively traverse a JSON-like structure and replace any:
+      'pass_reasons' fields with an empty list
+      'reason' fields with an empty string
+      'sub_Test_Path' fields with an empty string
+      'Date' fields with an empty string
+      'Summary Generated On'  fields with an empty string
+      'Overall Compliance Result'  fields with an empty string
+    """
+
+    # Substitutions of the form { field name : list }
+    subs = {
+        "pass_reasons": True,
+        "reason": False,
+        "sub_Test_Path": False,
+        "Date": False,
+        "Summary Generated On": False,
+        "Overall Compliance Result": False
+    }
+
+    if isinstance(obj, dict):
+        # Iterate through dictionary keys
+        for key, value in obj.items():
+            if key in subs:
+                obj[key] = [] if subs[key] else ""
+            else:
+                normalize_recursive(value)
+    elif isinstance(obj, list):
+        # Iterate through list items
+        for item in obj:
+            normalize_recursive(item)
+
+    return obj
 
 def normalize_file(filepath):
     with open(filepath) as f:
-        content = f.read()
-
-    substitutions = {
-        # Replace "reason" fields
-        r'"reason": "([^"]*)"': '"reason": ""',
-
-        # Replace "sub_Test_Path fields
-        r'"sub_Test_Path": "([^"]*)"': '"sub_Test_Path": ""',
-
-        # Replace line numbers
-        r'at line ([0-9]+)': '',
-    }
-
-    for pattern, sub in substitutions.items():
-        content = re.sub(pattern, sub, content)
+        # Order the JSON ahead of comparison
+        json_f = json.load(f)
+        json_f = normalize_recursive(json_f)
+        content = json.dumps(json_f, sort_keys=True, indent=2)
 
     return content.splitlines()
 
@@ -74,55 +98,33 @@ def generate_html_diff(baseline_filepath,
 
 def compare_with_baseline(acs_results_path,
                           baseline_path,
-                          bbsr,
                           logger):
     """
-    Compare the ACS results with the expected baseline files.
+    Compare the ACS results with the expected baseline file.
 
     Parameters:
         acs_results_path (string): Baseline directory path.
         baseline_path (string): Results directory path.
-        bbsr (bool): Whether or not to expect BBSR results.
         logger (logger): Logger.
 
     Returns: None
 
     Raises:
-        BBHandledException: The results files do not match the baseline files.
+        BBHandledException: The results file does not match the baseline file.
     """
-    json_files = [
-        "bsa",
-        "capsule_update",
-        "dt_kselftest",
-        "dt_validate",
-        "edk2_test_parser",
-        "ethtool_test",
-        "fwts",
-        "post_script",
-        "psci",
-        "read_write_check_blk_devices",
-        "sct",
-        "ethtool_test_linux-debian-13.0.0",
-        "pfdi"
-    ]
 
-    if bbsr:
-        json_files.extend(["bbsr_fwts", "bbsr_sct"])
+    results_diff = os.path.join(acs_results_path, f"results_diff.html")
+    match = generate_html_diff(
+        os.path.join(baseline_path, f"merged_results.json"),
+        os.path.join(acs_results_path, f"merged_results.json"),
+        results_diff,
+        logger,
+    )
 
-    matches = [
-        generate_html_diff(
-            os.path.join(baseline_path, f"{json_file}.json"),
-            os.path.join(acs_results_path, f"{json_file}.json"),
-            os.path.join(acs_results_path, f"{json_file}.html"),
-            logger,
-        )
-        for json_file in json_files
-    ]
-
-    if all(matches):
+    if match:
         logger.info("ACS test suite results are consistent with baseline.")
     else:
         logger.info("ACS test suite results are inconsistent with baseline.")
-        logger.info(f"Please check the HTML diff files in {acs_results_path}")
+        logger.info(f"Please check the HTML diff file {results_diff}")
         # This exception fails the task without printing a stack trace
         raise bb.BBHandledException()

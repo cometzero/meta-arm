@@ -146,7 +146,6 @@ python acs_logs_handle() {
 
         acs.analyze.compare_with_baseline(logdir,
                                           d.getVar('UNPACKDIR'),
-                                          "acs-bbsr" in d.getVar('MACHINE_FEATURES'),
                                           logger)
 }
 acs_logs_handle[doc] = "Extract and analyze the Arm SystemReady ACS logs"
