@@ -29,6 +29,9 @@ do_install[noexec] = "1"
 # The deploy task writes to the FVP conf via IMAGE_POSTPROCESS_COMMAND
 # which can cause the cache to be corrupted
 do_deploy[nostamp] = "1"
+# Ensure wic copying works:
+do_deploy[depends] += "mtools-native:do_populate_sysroot \
+                       parted-native:do_populate_sysroot"
 
 # Deploy with this suffix so it is picked up in the machine configuration
 IMAGE_DEPLOY_SUFFIX ?= ".wic"
@@ -37,6 +40,8 @@ IMAGE_DEPLOY_SUFFIX ?= ".wic"
 IMGDEPLOYDIR = "${DEPLOYDIR}"
 # Write the test data in IMAGE_POSTPROCESS_COMMAND
 IMAGE_POSTPROCESS_COMMAND += "write_image_test_data; "
+
+do_deploy[postfuncs] += "modify_acs_image"
 
 # Create env file for wic cp
 # Place distro installation results onto the ACS wic image if they exist
@@ -47,17 +52,15 @@ modify_acs_image() {
 WIC_SECTOR_SIZE="512"
 EOF
     if [ -d ${DISTRO_LOGS_DIR} ]; then
-        wic cp -e ${IMAGE_BASENAME} -v ${DEPLOYDIR} ${DISTRO_LOGS_DIR}/ ${DEPLOY_DIR_IMAGE}/${IMAGE_NAME}.wic:1/acs_results_template/
+        wic cp -e ${IMAGE_BASENAME} -v ${DEPLOYDIR} ${DISTRO_LOGS_DIR}/ ${DEPLOYDIR}/${IMAGE_NAME}.wic:1/acs_results_template/
     fi
 
     if [ -f ${UNPACKDIR}/waiver.json ]; then
-        wic cp -e ${IMAGE_BASENAME} -v ${DEPLOYDIR} ${UNPACKDIR}/waiver.json ${DEPLOY_DIR_IMAGE}/${IMAGE_NAME}.wic:1/acs_tests/config/acs_waiver.json
+        wic cp -e ${IMAGE_BASENAME} -v ${DEPLOYDIR} ${UNPACKDIR}/waiver.json ${DEPLOYDIR}/${IMAGE_NAME}.wic:1/acs_tests/config/acs_waiver.json
     fi
 }
 
 modify_acs_image[doc] = "Copy distro installation test results to the pre-built ACS image."
-
-do_testimage[prefuncs] += "modify_acs_image"
 
 python do_deploy() {
     deploydir = d.getVar('DEPLOYDIR')
