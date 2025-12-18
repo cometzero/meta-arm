@@ -28,7 +28,7 @@ class LinuxSniffUtils:
         self.target.sendline(self.console, 'user')
         self.target.expect(self.console, 'Password:', timeout=30)
         self.target.sendline(self.console, 'unsafe')
-        self.target.expect(self.console, self.prompt, timeout=30)
+        self.target.expect(self.console, self.prompt, timeout=60)
 
         self._run_cmd('mkdir -p ~/os-logs', False, timeout=30)
 
