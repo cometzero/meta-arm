@@ -1,5 +1,5 @@
 #
-# SPDX-FileCopyrightText: <text>Copyright 2025 Arm Limited and/or its
+# SPDX-FileCopyrightText: <text>Copyright 2025-2026 Arm Limited and/or its
 # affiliates <open-source-office@arm.com></text>
 #
 # SPDX-License-Identifier: MIT
@@ -55,14 +55,14 @@ COMPATIBLE_MACHINE = "(fvp-.+|.+-fvp)"
 TEST_SUITES = "arm_systemready_devicetree_acs"
 
 PV = "${PV_ACS}"
-IMAGE_FILENAME = "systemready-dt_acs_live_image.wic"
+IMAGE_FILENAME = "systemready-dt_acs_live_image-${PV}.wic"
 
 SRC_URI = "\
-    https://github.com/ARM-software/arm-systemready/releases/download/${ARM_SYSTEMREADY_DEVICETREE_ACS_TAG}/${IMAGE_FILENAME}.xz;name=acs-img \
+    https://github.com/ARM-software/arm-systemready/releases/download/${ARM_SYSTEMREADY_DEVICETREE_ACS_TAG}/systemready-dt_acs_live_image.wic.xz;name=acs-img;downloadfilename=${IMAGE_FILENAME}.xz \
 "
 
-# Revision pointing to v25.10_DT_3.1.0 tag
-SRC_URI[acs-img.sha256sum] = "493eb4ebe1fbd30666ece47310b33a918443cd61385d3d68d5d1d334cd5f139e"
+# Revision pointing to v25.12_DT_3.1.1 tag
+SRC_URI[acs-img.sha256sum] = "fe6af79e694eecd90d18be08fc49a1bda3bd2373db05be242f2bf82a7eb195ff"
 
 S = "${WORKDIR}/sources-unpack"
 

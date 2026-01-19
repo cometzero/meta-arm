@@ -1,5 +1,5 @@
 #
-# SPDX-FileCopyrightText: <text>Copyright 2025 Arm Limited and/or its
+# SPDX-FileCopyrightText: <text>Copyright 2025-2026 Arm Limited and/or its
 # affiliates <open-source-office@arm.com></text>
 #
 # SPDX-License-Identifier: MIT
@@ -29,7 +29,8 @@ def normalize_recursive(obj):
         "sub_Test_Path": False,
         "Date": False,
         "Summary Generated On": False,
-        "Overall Compliance Result": False
+        "Overall Compliance Result": False,
+        "Device Path": False
     }
 
     if isinstance(obj, dict):
@@ -51,9 +52,9 @@ def normalize_file(filepath):
         # Order the JSON ahead of comparison
         json_f = json.load(f)
         json_f = normalize_recursive(json_f)
-        content = json.dumps(json_f, sort_keys=True, indent=2)
+        content = json.dumps(json_f, indent=4)
 
-    return content.splitlines()
+    return content
 
 
 def generate_html_diff(baseline_filepath,
@@ -81,8 +82,8 @@ def generate_html_diff(baseline_filepath,
         logger.error(f"Baseline file not found {baseline_filepath}")
         return False
 
-    baseline_lines = normalize_file(baseline_filepath)
-    results_lines = normalize_file(results_filepath)
+    baseline_lines = normalize_file(baseline_filepath).splitlines()
+    results_lines = normalize_file(results_filepath).splitlines()
     if baseline_lines == results_lines:
         return True
 
