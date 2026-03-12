@@ -187,6 +187,8 @@ file://${COMMON_LICENSE_DIR}/ZPL-2.1;md5=5166e505dd5e2073ab1f97b1a6b31755 \
 "
 
 ARM_SYSTEMREADY_LINUX_DISTRO_INSTALL_SIZE = "10240"
+DISTRO_TEST_NAME = "rocky" 
+PARTITION_NUM = "3"
 
 TEST_SUITES = "${@oe.utils.vartrue("DISTRO_UNATTENDED_INST_TESTS", "arm_systemready_rocky_unattended", "", d)}"
 
@@ -201,6 +203,8 @@ SRC_URI = "\
     file://unattended-boot-conf/Rocky/ks.cfg\
     "
 SRC_URI[rocky_iso_image.sha256sum]="8256689e8043a084da4ed0f1465d24d71ccbaa32b78db77c2efa82291b4e49b1"
+
+IMAGE_INSTALL:append = " dhcpcd"
 
 modifyiso() {
     UNATTENDED_CONF_DIR="${UNPACKDIR}/unattended-boot-conf/Rocky"

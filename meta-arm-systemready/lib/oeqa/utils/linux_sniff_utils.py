@@ -1,4 +1,5 @@
 import re
+import time
 
 
 class LinuxSniffUtils:
@@ -23,18 +24,24 @@ class LinuxSniffUtils:
         output_code = int(re.search(r'\b(\d+)\b', output_str).group(1))
 
         return output_code, output
+    
+    def _ca_update_command(self):
+        if self.pkg_mgr=="dnf":
+            return 'update-ca-trust'
+        return 'update-ca-certificates'
 
     def run_linux_sniff(self):
         self.target.sendline(self.console, 'user')
-        self.target.expect(self.console, 'Password:', timeout=30)
+        self.target.expect(self.console, 'Password:', timeout=120)
         self.target.sendline(self.console, 'unsafe')
-        self.target.expect(self.console, self.prompt, timeout=60)
+        self.target.expect(self.console, self.prompt, timeout=240)
+        time.sleep(5 * 60)
 
-        self._run_cmd('mkdir -p ~/os-logs', False, timeout=30)
+        self._run_cmd('mkdir -p ~/os-logs', False, timeout=60)
 
         script_url = f"https://github.com/ARM-software/arm-systemready/raw/{self.systemready_acs_tag}/SystemReady-devicetree-band/Yocto/meta-woden/recipes-acs/install-files/files"
         commands = [
-            ('update-ca-certificates', True),
+            (self._ca_update_command(), True),
             ('dmesg', True),
             ('lspci -vvv', False),
             ('lscpu', False),

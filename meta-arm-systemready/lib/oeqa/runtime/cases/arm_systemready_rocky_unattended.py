@@ -1,4 +1,6 @@
 from oeqa.runtime.case import OERuntimeTestCase
+from oeqa.core.decorator.depends import OETestDepends
+from oeqa.utils.linux_sniff_utils import LinuxSniffUtils
 
 
 class SystemReadyRockyUnattendedTest(OERuntimeTestCase):
@@ -37,6 +39,20 @@ class SystemReadyRockyUnattendedTest(OERuntimeTestCase):
                            'Please respond \'yes\' or \'no\': ',
                            timeout=(20 * 60 * 60))
         self.target.sendline(self.console, 'yes')
+
         # Waiting till the installation is finished.
         self.target.expect(self.console, r'.*login: ', timeout=(10 * 60 * 60))
         bb.plain('Installation status: Rocky installation finished successfully.')
+
+    @OETestDepends(['arm_systemready_rocky_unattended.SystemReadyRockyUnattendedTest.test_rocky_unattended'])
+    def test_linux_sniff(self):
+        systemready_acs_version = self.td.get("PV_ACS")
+        systemready_acs_tag = self.td.get("ARM_SYSTEMREADY_DEVICETREE_ACS_TAG")
+        test_runner = LinuxSniffUtils(
+            target=self.target,
+            prompt=r"\[user@([a-z0-9._ -]+)~\]\$",
+            pkg_mgr='dnf',
+            systemready_acs_version=systemready_acs_version,
+            systemready_acs_tag=systemready_acs_tag,
+        )
+        test_runner.run_linux_sniff()
