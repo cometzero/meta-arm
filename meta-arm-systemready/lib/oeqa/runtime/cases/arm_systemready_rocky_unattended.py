@@ -1,12 +1,16 @@
 from oeqa.runtime.case import OERuntimeTestCase
 
 
-class SystemReadyFedoraUnattendedTest(OERuntimeTestCase):
+class SystemReadyRockyUnattendedTest(OERuntimeTestCase):
     def setUp(self):
         super().setUp()
         self.console = self.target.DEFAULT_CONSOLE
 
-    def test_fedora_unattended(self):
+    def test_rocky_unattended(self):
+        rocky_pv = self.td.get("PV")
+        if not rocky_pv:
+            raise AssertionError("Missing PV in testdata (expected from arm-systemready-linux-distros-rocky)")
+
         # Turn on the FVP.
         self.target.transition('on')
 
@@ -14,7 +18,7 @@ class SystemReadyFedoraUnattendedTest(OERuntimeTestCase):
         # from the elapsed time in the log.do_testimage for each function after
         # the build is finished on the development machine.
         self.target.expect(self.console,
-                           '  Booting `Install Fedora 39\'',
+                          f"  Booting `Install Rocky Linux {rocky_pv}'",
                            timeout=(2 * 60))
         bb.plain('Installation status: Loading the installer, kernel and initrd...')
 
@@ -33,7 +37,6 @@ class SystemReadyFedoraUnattendedTest(OERuntimeTestCase):
                            'Please respond \'yes\' or \'no\': ',
                            timeout=(20 * 60 * 60))
         self.target.sendline(self.console, 'yes')
-
         # Waiting till the installation is finished.
         self.target.expect(self.console, r'.*login: ', timeout=(10 * 60 * 60))
-        bb.plain('Installation status: Fedora installation finished successfully.')
+        bb.plain('Installation status: Rocky installation finished successfully.')
