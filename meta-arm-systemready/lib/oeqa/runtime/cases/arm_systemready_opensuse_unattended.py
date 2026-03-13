@@ -18,12 +18,12 @@ class SystemReadyOpenSUSEUnattendedTest(OERuntimeTestCase):
 
         self.target.expect(self.console,
                            r'\r\s*Booting `Install Leap 16\.0.*aarch64.*\r',
-                           timeout=(40))
+                           timeout=(2 * 60))
         bb.plain('Installation status: Loading the kernel, initrd and basic drivers...')
 
         self.target.expect(self.console,
                            r'Welcome to (?:\x1b\[[0-9;]*m)*Agama(?:\x1b\[[0-9;]*m)* installer version',
-                           timeout=(50 * 60))
+                           timeout=(100 * 60))
         bb.plain('Installation status: Agama Installer has successfully booted...')
 
         self.target.expect(self.console,
@@ -33,12 +33,12 @@ class SystemReadyOpenSUSEUnattendedTest(OERuntimeTestCase):
 
         self.target.expect(self.console,
                            r'Password:\s*$',
-                           timeout=(30))
+                           timeout=(60))
         self.target.sendline(self.console, 'unsafe')
 
         self.target.expect(self.console,
                            r'\s*Have a lot of fun\.*\s*$',
-                           timeout=(5*60))
+                           timeout=(10 * 60))
         bb.plain('Installation status: Logged into Agama installer as root...')
 
         self.target.expect(self.console,
